@@ -1,0 +1,10 @@
+*** Settings ***
+Resource          购物.txt
+
+*** Keywords ***
+o2o_mall
+    [Arguments]    ${nihao}
+    清空购物车
+    搜索商品    ${nihao}
+    选择
+    结算

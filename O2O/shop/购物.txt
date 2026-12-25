@@ -1,0 +1,38 @@
+*** Settings ***
+Library           SeleniumLibrary
+
+*** Keywords ***
+清空购物车
+    Set Window Size    1920    1080
+    Sleep    2
+    Click Element    xpath=//html/body/div/div[2]/ul/li/div/a
+    Sleep    1
+    Click Element    xpath=//html/body/div[1]/div[4]/div/div/div[4]/div/div/div[1]/button/span
+    Sleep    1
+    Click Element    xpath=//html/body/div[2]/div/div[3]/button[2]
+    Sleep    2
+
+搜索商品
+    [Arguments]    ${hao}
+    Input Text    xpath=//html/body/div/div[3]/div/div/div[2]/div/div/div/input    ${hao}
+    sleep    2
+    Click Element    xpath=//html/body/div/div[3]/div/div/div[2]/div/div/button
+    Sleep    3
+    Click Element    xpath=//html/body/div/div[4]/div[2]/div/div[1]/div/div[1]/a
+    sleep    3
+
+选择
+    ${h}    Get Window Handles
+    Switch Window    ${h[1]}
+    sleep    1
+
+结算
+    Click Element    xpath=//html/body/div/div[4]/div/div[1]/div[2]/form/button[1]/span
+    #结算
+    Click Element    xpath=//html/body/div/div[2]/ul/li/div/a
+    sleep    2
+    Click Element    xpath=//html/body/div/div[4]/div/div/div[4]/div/div/div[2]/button
+    Execute Javascript    window.scrollBy(0,300)
+    sleep    1
+    Click Element    xpath=//html/body/div/div[4]/div/div/div[2]/div[8]/div[3]/button/span
+    sleep    2

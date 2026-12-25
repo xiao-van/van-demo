@@ -1,0 +1,17 @@
+*** Settings ***
+Library           SeleniumLibrary
+
+*** Keywords ***
+打开浏览器
+    Open Browser    http://127.0.0.1:8013/web/index.html#/login    edge
+
+输入用户名
+    [Arguments]    ${username}
+    Input Text    css=input[placeholder="请输入账号"]    ${username}
+
+输入密码
+    [Arguments]    ${password}
+    Input Text    css=input[placeholder="请输入密码"]    ${password}
+
+点击登录按钮
+    Click Element    css=button[class="ubtn ubtn-red ubtn-w"]

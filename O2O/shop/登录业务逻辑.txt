@@ -1,0 +1,10 @@
+*** Settings ***
+Resource          ./登录元素.txt
+
+*** Keywords ***
+O2O登录
+    [Arguments]    ${username}    ${password}
+    打开浏览器
+    输入用户名    ${username}
+    输入密码    ${password}
+    点击登录按钮
