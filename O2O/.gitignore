@@ -1,0 +1,8 @@
+# Robot Framework 运行产物
+output.xml
+log.html
+report.html
+
+# Python
+__pycache__/
+*.pyc
